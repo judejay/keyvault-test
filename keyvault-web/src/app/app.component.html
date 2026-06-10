@@ -1,0 +1,31 @@
+<main class="page">
+  <section class="card">
+    <h1>Update Azure Key Vault Secret</h1>
+    <p class="subtitle">This UI calls a backend API that writes to Key Vault using DefaultAzureCredential.</p>
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="checkAzureAuth()" [disabled]="isDiagnosingAuth">
+        {{ isDiagnosingAuth ? 'Checking auth...' : 'Check Azure auth' }}
+      </button>
+    </div>
+
+    <p *ngIf="authMessage" class="status" [ngClass]="authType">{{ authMessage }}</p>
+
+    <form (ngSubmit)="updateSecret()" class="form">
+      <label for="vaultName">Vault name</label>
+      <input id="vaultName" name="vaultName" [(ngModel)]="vaultName" placeholder="example-kv" required />
+
+      <label for="secretName">Secret name</label>
+      <input id="secretName" name="secretName" [(ngModel)]="secretName" placeholder="api-key" required />
+
+      <label for="secretValue">Secret value</label>
+      <textarea id="secretValue" name="secretValue" [(ngModel)]="secretValue" rows="4" placeholder="Enter new secret value" required></textarea>
+
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Updating...' : 'Update secret' }}
+      </button>
+    </form>
+
+    <p *ngIf="statusMessage" class="status" [ngClass]="statusType">{{ statusMessage }}</p>
+  </section>
+</main>
